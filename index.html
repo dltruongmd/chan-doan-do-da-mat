@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đỏ Da Mặt — Chẩn Đoán Phân Biệt | Da Liễu Lâm Sàng</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Tokens ─────────────────────────────────── */
+  :root {
+    --red:        #C0392B;
+    --red-dark:   #922B21;
+    --red-light:  #FADBD8;
+    --red-pale:   #FEF5F4;
+    --blue:       #1B4F72;
+    --blue-mid:   #2E86C1;
+    --blue-light: #D6EAF8;
+    --blue-pale:  #EBF5FB;
+    --green:      #1E8449;
+    --green-light:#D5F5E3;
+    --green-pale: #F0FBF4;
+    --orange:     #D35400;
+    --orange-light:#FDEBD0;
+    --orange-pale: #FEF9F5;
+    --purple:     #7D3C98;
+    --purple-light:#E8DAEF;
+    --teal:       #117A65;
+    --teal-light: #D1F2EB;
+    --grey-dark:  #2C3E50;
+    --grey-med:   #566573;
+    --grey-light: #F2F3F4;
+    --grey-rule:  #D5D8DC;
+    --white:      #FFFFFF;
+    --ink:        #1A1A2E;
+    --font-body:  'Source Sans 3', sans-serif;
+    --font-display:'Playfair Display', serif;
+    --font-mono:  'JetBrains Mono', monospace;
+  }
+
+  /* ── Reset & Base ───────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--grey-dark);
+    background: #F7F9FC;
+  }
+
+  /* ── Print ──────────────────────────────────── */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .sidebar, .toc-wrap, .print-hide { display: none !important; }
+    .main-content { margin: 0; padding: 0; }
+    .section-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    h2.section-title { break-before: auto; }
+    @page { margin: 1.5cm; }
+  }
+
+  /* ── Layout ─────────────────────────────────── */
+  .page-wrap {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar ────────────────────────────────── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--blue);
+    color: white;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-brand {
+    background: var(--red-dark);
+    padding: 20px 18px 16px;
+    border-bottom: 3px solid rgba(255,255,255,0.15);
+  }
+  .sidebar-brand h1 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .sidebar-brand p {
+    font-size: 0.72rem;
+    opacity: 0.75;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-group-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    padding: 14px 18px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.18s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-left-color: var(--red-light);
+  }
+  .nav-item .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .sidebar-footer {
+    padding: 14px 18px;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    line-height: 1.5;
+  }
+
+  /* ── Main content ───────────────────────────── */
+  .main-content {
+    padding: 0 0 60px;
+    max-width: 960px;
+  }
+
+  /* ── Hero header ────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--red-dark) 100%);
+    padding: 40px 48px 32px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -80px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    opacity: 0.82;
+    max-width: 560px;
+    margin-bottom: 22px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .badge-red   { background: var(--red-light); color: var(--red-dark); }
+  .badge-blue  { background: var(--blue-light); color: var(--blue); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-white { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+
+  /* ── Content padding ───────────────────────── */
+  .content-body { padding: 32px 48px 0; }
+
+  /* ── Section card ───────────────────────────── */
+  .section-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1px solid var(--grey-rule);
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(12px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--grey-rule);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .section-title small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--grey-med);
+    font-weight: 400;
+    margin-top: 1px;
+  }
+  .section-body { padding: 20px 22px; }
+
+  /* ── Overview table ─────────────────────────── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 0.7fr 1.2fr 1.1fr 1fr;
+    border: 1px solid var(--grey-rule);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.83rem;
+  }
+  .og-head { background: var(--blue); color: white; font-weight: 700; padding: 10px 12px; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .og-cell { padding: 10px 12px; border-bottom: 1px solid var(--grey-rule); border-right: 1px solid var(--grey-rule); line-height: 1.45; }
+  .og-cell:nth-child(4n) { border-right: none; }
+  .og-row-label { background: var(--blue-pale); color: var(--blue); font-weight: 600; font-size: 0.78rem; }
+  .og-group { font-weight: 600; color: var(--grey-dark); }
+  .og-sub { color: var(--grey-med); font-size: 0.78rem; }
+  .og-keyword { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue-mid); }
+
+  /* ── Disease block ──────────────────────────── */
+  .disease-block {
+    border: 1px solid var(--grey-rule);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .disease-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--grey-rule);
+  }
+  .disease-header h3 { font-size: 1rem; font-weight: 700; }
+  .disease-header .evidence-pill {
+    margin-left: auto;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .disease-body { padding: 16px; }
+
+  .source-line {
+    font-size: 0.78rem;
+    color: var(--grey-med);
+    background: var(--grey-light);
+    padding: 7px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .source-line strong { color: var(--blue); font-style: normal; }
+
+  /* ── Data table ─────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    border: 1px solid var(--grey-rule);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .data-table th {
+    padding: 9px 13px;
+    font-weight: 700;
+    font-size: 0.73rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--grey-rule);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--blue-pale); }
+
+  /* colour themes for table headers */
+  .th-blue th  { background: var(--blue); color: white; }
+  .th-red th   { background: var(--red); color: white; }
+  .th-green th { background: var(--teal); color: white; }
+  .th-orange th{ background: var(--orange); color: white; }
+  .th-purple th{ background: var(--purple); color: white; }
+  .th-grey th  { background: var(--grey-med); color: white; }
+
+  /* ── Bullet list ────────────────────────────── */
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li::before {
+    content: '▸';
+    color: var(--blue-mid);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ── Alert boxes ────────────────────────────── */
+  .alert {
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 14px;
+  }
+  .alert-header {
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: white;
+  }
+  .alert-body { padding: 12px 14px; }
+  .alert-body li {
+    font-size: 0.84rem;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .alert-body li::before {
+    content: '•';
+    position: absolute; left: 0;
+    font-weight: 700;
+  }
+  .alert-red    .alert-header { background: var(--red); }
+  .alert-red    .alert-body   { background: var(--red-pale); color: var(--red-dark); }
+  .alert-red    .alert-body li::before { color: var(--red); }
+  .alert-orange .alert-header { background: var(--orange); }
+  .alert-orange .alert-body   { background: var(--orange-pale); color: var(--orange); }
+  .alert-orange .alert-body li::before { color: var(--orange); }
+  .alert-blue   .alert-header { background: var(--blue); }
+  .alert-blue   .alert-body   { background: var(--blue-pale); color: var(--blue); }
+  .alert-blue   .alert-body li::before { color: var(--blue); }
+
+  /* ── Algorithm section ──────────────────────── */
+  .algo-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .algo-branch {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--grey-rule);
+  }
+  .algo-branch-head {
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: white;
+    letter-spacing: 0.03em;
+  }
+  .algo-branch-body { padding: 12px 14px; background: white; }
+  .algo-item {
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    border-bottom: 1px dashed var(--grey-rule);
+  }
+  .algo-item:last-child { border-bottom: none; }
+  .algo-item .arrow { color: var(--blue-mid); font-weight: 700; flex-shrink:0; }
+
+  .algo-step {
+    background: var(--blue);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+  .algo-step-body {
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-light);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ── Questions grid ─────────────────────────── */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .q-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--grey-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .q-num {
+    background: var(--blue);
+    color: white;
+    font-weight: 700;
+    font-size: 0.75rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items:center; justify-content:center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ── Red flags grid ─────────────────────────── */
+  .flag-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .flag-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--red-pale);
+    border-left: 4px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--red-dark);
+  }
+  .flag-icon { font-size: 1rem; flex-shrink:0; }
+
+  /* ── Reference table ────────────────────────── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 12px;
+  }
+  .ref-table th {
+    background: var(--blue);
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ref-table td { padding: 8px 12px; border-bottom: 1px solid var(--grey-rule); vertical-align: top; }
+  .ref-table tr:nth-child(even) td { background: var(--blue-pale); }
+  .grade-i   { color: var(--green); font-weight: 700; }
+  .grade-ii  { color: var(--blue-mid); font-weight: 600; }
+  .grade-iii { color: var(--grey-med); }
+
+  /* ── Tags ───────────────────────────────────── */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .tag-red    { background: var(--red-light); color: var(--red-dark); }
+  .tag-green  { background: var(--green-light); color: var(--green); }
+  .tag-orange { background: var(--orange-light); color: var(--orange); }
+  .tag-blue   { background: var(--blue-light); color: var(--blue); }
+
+  /* ── Info 2-col ─────────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .info-box {
+    border: 1px solid var(--grey-rule);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 0.83rem;
+  }
+  .info-box-head {
+    padding: 7px 12px;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: white;
+  }
+  .info-box-body { padding: 10px 12px; line-height: 1.6; }
+  .info-box-body p { margin-bottom: 5px; }
+  .info-box-body p:last-child { margin-bottom: 0; }
+
+  /* ── Mono highlight ─────────────────────────── */
+  code { font-family: var(--font-mono); font-size: 0.82em; background: var(--grey-light); padding: 1px 5px; border-radius: 3px; }
+
+  /* ── Divider ────────────────────────────────── */
+  .divider {
+    height: 2px;
+    border-radius: 2px;
+    margin: 24px 0 20px;
+  }
+
+  /* ── Scrollbar ──────────────────────────────── */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Đỏ Da Mặt</h1>
+    <p>Chẩn đoán phân biệt · Da Liễu</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Tổng quan</div>
+    <a href="#overview" class="nav-item"><span class="dot" style="background:#2E86C1"></span>Phân loại nguồn gốc</a>
+
+    <div class="nav-group-label">Nhóm I — Viêm da</div>
+    <a href="#rosacea" class="nav-item"><span class="dot" style="background:#C0392B"></span>Rosacea</a>
+    <a href="#sd" class="nav-item"><span class="dot" style="background:#C0392B"></span>Viêm da bã nhờn</a>
+    <a href="#ad" class="nav-item"><span class="dot" style="background:#C0392B"></span>Viêm da cơ địa</a>
+
+    <div class="nav-group-label">Nhóm II — Tự miễn</div>
+    <a href="#lupus" class="nav-item"><span class="dot" style="background:#7D3C98"></span>Lupus (ACLE/SCLE)</a>
+    <a href="#dm" class="nav-item"><span class="dot" style="background:#7D3C98"></span>Dermatomyositis</a>
+
+    <div class="nav-group-label">Nhóm III — Thuốc</div>
+    <a href="#steroid" class="nav-item"><span class="dot" style="background:#D35400"></span>Steroid Rosacea</a>
+    <a href="#contact" class="nav-item"><span class="dot" style="background:#D35400"></span>Viêm da tiếp xúc</a>
+    <a href="#photo" class="nav-item"><span class="dot" style="background:#D35400"></span>Nhạy cảm ánh nắng</a>
+
+    <div class="nav-group-label">Nhóm IV — Hệ thống</div>
+    <a href="#carcinoid" class="nav-item"><span class="dot" style="background:#1E8449"></span>Carcinoid & Mastocytosis</a>
+    <a href="#drugs-sys" class="nav-item"><span class="dot" style="background:#1E8449"></span>Thuốc toàn thân</a>
+
+    <div class="nav-group-label">Nhóm V — Nhiễm trùng</div>
+    <a href="#infection" class="nav-item"><span class="dot" style="background:#117A65"></span>Nhiễm trùng da mặt</a>
+
+    <div class="nav-group-label">Nhóm VI — Khác</div>
+    <a href="#perioral" class="nav-item"><span class="dot" style="background:#566573"></span>Viêm da quanh miệng</a>
+    <a href="#rare" class="nav-item"><span class="dot" style="background:#566573"></span>Bệnh hiếm gặp</a>
+
+    <div class="nav-group-label">Chẩn đoán</div>
+    <a href="#algorithm" class="nav-item"><span class="dot" style="background:#F39C12"></span>Sơ đồ tiếp cận</a>
+    <a href="#redflags" class="nav-item"><span class="dot" style="background:#C0392B"></span>Red Flags</a>
+    <a href="#references" class="nav-item"><span class="dot" style="background:#2E86C1"></span>Tài liệu tham khảo</a>
+  </nav>
+  <div class="sidebar-footer">
+    Nguồn: BAD 2021 · S2k 2022 · AAAAI 2023<br>
+    Y văn 2021–2026 · Peer-reviewed<br>
+    Dành cho bác sĩ Da liễu
+  </div>
+</aside>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="main-content">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Chuyên đề chẩn đoán · Bác sĩ Da liễu lâm sàng</div>
+    <h1>Các Nguyên Nhân<br>Gây Đỏ Da Mặt</h1>
+    <p class="hero-sub">Tổng hợp y văn 2021–2026 · Evidence-based · BAD / S2k / AAAAI / EADV</p>
+    <div class="hero-badges">
+      <span class="badge badge-white">🏛 Guideline GRADE I</span>
+      <span class="badge badge-white">📊 Systematic Review</span>
+      <span class="badge badge-white">🔬 RCT n=7.411</span>
+      <span class="badge badge-white">📅 2021–2026</span>
+    </div>
+  </div>
+
+  <div class="content-body">
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <div id="overview" class="section-card" style="animation-delay:0.05s">
+    <div class="section-header" style="background:var(--blue-pale)">
+      <div class="section-icon" style="background:var(--blue);color:white">📋</div>
+      <h2 class="section-title">Tổng Quan: Phân Loại Nguồn Gốc<small>Facial Erythema — Classification Framework</small></h2>
+    </div>
+    <div class="section-body">
+      <p style="margin-bottom:14px;font-size:0.85rem;color:var(--grey-med)">Đỏ da mặt là <strong>biểu hiện của giãn mạch nông</strong>, có thể <strong>thoáng qua</strong> (flushing/episodic) hoặc <strong>dai dẳng</strong> (persistent erythema). Phân biệt hai dạng này là bước đầu tiên trong chẩn đoán.</p>
+      <div class="overview-grid">
+        <div class="og-head">Nhóm</div>
+        <div class="og-head">Nguyên nhân chính</div>
+        <div class="og-head">Tính chất erythema</div>
+        <div class="og-head">Từ khóa chẩn đoán</div>
+
+        <div class="og-cell og-row-label">I — Viêm da mạn tính</div>
+        <div class="og-cell og-group">Rosacea, VDBN, Viêm da cơ địa</div>
+        <div class="og-cell">Dai dẳng, trung tâm mặt</div>
+        <div class="og-cell og-keyword">Flushing, trigger, thoáng qua</div>
+
+        <div class="og-cell og-row-label">II — Tự miễn / Mô liên kết</div>
+        <div class="og-cell og-group">Lupus (ACLE/SCLE), Dermatomyositis</div>
+        <div class="og-cell">Phân bố theo ánh nắng, khó trị</div>
+        <div class="og-cell og-keyword">ANA, anti-dsDNA, sinh thiết</div>
+
+        <div class="og-cell og-row-label">III — Thuốc & ngoại sinh</div>
+        <div class="og-cell og-group">CS tại chỗ, tiếp xúc, quang học</div>
+        <div class="og-cell">Phân bố theo tiếp xúc/ánh sáng</div>
+        <div class="og-cell og-keyword">Tiền sử thuốc, patch test</div>
+
+        <div class="og-cell og-row-label">IV — Hệ thống</div>
+        <div class="og-cell og-group">Carcinoid, mãn kinh, thuốc uống</div>
+        <div class="og-cell">Flushing thoáng qua + toàn thân</div>
+        <div class="og-cell og-keyword">5-HIAA niệu, FSH, estradiol</div>
+
+        <div class="og-cell og-row-label">V — Nhiễm trùng</div>
+        <div class="og-cell og-group">Erysipelas, herpes, impetigo</div>
+        <div class="og-cell">Cấp tính, đơn thuần, có sốt</div>
+        <div class="og-cell og-keyword">Nuôi cấy, PCR, lâm sàng</div>
+
+        <div class="og-cell og-row-label" style="border-bottom:none">VI — Hiếm gặp</div>
+        <div class="og-cell og-group" style="border-bottom:none">Dermatomyositis, sarcoid, polycythemia</div>
+        <div class="og-cell" style="border-bottom:none">Không điều hòa, kháng trị</div>
+        <div class="og-cell og-keyword" style="border-bottom:none">Sinh thiết, CBC, marker hệ thống</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GROUP I ═══ -->
+  <div class="section-card" style="animation-delay:0.1s">
+    <div class="section-header" style="background:var(--red-light)">
+      <div class="section-icon" style="background:var(--red);color:white">🔴</div>
+      <h2 class="section-title" style="color:var(--red-dark)">Nhóm I — Bệnh Da Viêm Mạn Tính<small>Chronic Inflammatory Dermatoses</small></h2>
+    </div>
+    <div class="section-body">
+
+      <!-- ROSACEA -->
+      <div id="rosacea" class="disease-block">
+        <div class="disease-header" style="background:var(--red-pale)">
+          <span style="font-size:1.1rem">🌹</span>
+          <h3 style="color:var(--red-dark)">1. Rosacea</h3>
+          <span class="evidence-pill" style="background:var(--green-light);color:var(--green)">GRADE I — Guideline</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> BAD Guideline 2021 (Br J Dermatol 185:725) | S2k Guideline 2022 (JDDG, doi:10.1111/ddg.14849) | SR 2024 (n=7.411 BN, J Cutan Med Surg)</div>
+
+          <div class="two-col">
+            <div class="info-box">
+              <div class="info-box-head" style="background:var(--red)">Tiêu chí chẩn đoán (BAD 2021 / S2k 2022)</div>
+              <div class="info-box-body">
+                <p>≥2 triệu chứng chính: flushing tái phát, erythema dai dẳng, telangiectasia, papule/pustule</p>
+                <p style="color:var(--grey-med)">Phân bố trung tâm mặt: má, mũi, trán, cằm</p>
+              </div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-head" style="background:var(--blue)">Dermoscopy (phân biệt)</div>
+              <div class="info-box-body">
+                <p><strong>Rosacea:</strong> mạch tuyến tính dạng lưới đa giác</p>
+                <p><strong>VDBN:</strong> mạch dạng chấm phân bố rải rác</p>
+                <p><strong>Lupus:</strong> mạch kiểu "follicular plugging"</p>
+              </div>
+            </div>
+          </div>
+
+          <table class="data-table th-red">
+            <thead><tr><th>Phenotype</th><th>Mô tả lâm sàng</th><th>Lưu ý phân biệt</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Erythema trung tâm</strong></td><td>Đỏ dai dẳng vùng má, mũi, trán; không có vảy</td><td>Cần loại trừ Lupus (ANA), VDBN</td></tr>
+              <tr><td><strong>Flushing / Bừng đỏ</strong></td><td>Thoáng qua, khởi phát bởi nhiệt, rượu, stress, đồ cay</td><td>Flushing toàn thân → nghi Carcinoid</td></tr>
+              <tr><td><strong>Telangiectasia</strong></td><td>Giãn mạch nông vùng mặt, dai dẳng</td><td>Dermoscopy: lưới đa giác</td></tr>
+              <tr><td><strong>Papule / Pustule</strong></td><td>Sẩn non-comedon, mủ, vùng trung tâm</td><td>Khác mụn trứng cá: không có comedon</td></tr>
+              <tr><td><strong>Phymatous</strong></td><td>Dày da, lỗ chân lông giãn, rhinophyma</td><td>Phân biệt sarcoidosis</td></tr>
+              <tr><td><strong>Ocular rosacea</strong></td><td>Đỏ mắt, khô mắt, blepharitis</td><td>Khám mắt nếu có triệu chứng mắt</td></tr>
+            </tbody>
+          </table>
+
+          <table class="data-table th-blue">
+            <thead><tr><th>Bệnh</th><th>Điểm phân biệt với Rosacea</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lupus (ACLE)</strong></td><td>Tránh nếp mũi-má; không có papule/pustule; ANA dương tính</td></tr>
+              <tr><td><strong>Viêm da bã nhờn</strong></td><td>Phân bố ở nếp mũi-má, vảy nhờn nhớt</td></tr>
+              <tr><td><strong>Viêm da tiếp xúc</strong></td><td>Ranh giới rõ, liên quan tới tiếp xúc; patch test (+)</td></tr>
+              <tr><td><strong>Steroid rosacea</strong></td><td>Tiền sử dùng CS mặt; phân bố quanh miệng, má</td></tr>
+              <tr><td><strong>Carcinoid</strong></td><td>Flushing toàn thân, tiêu chảy, khó thở; 5-HIAA niệu tăng</td></tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-blue">
+            <div class="alert-header">Ý nghĩa lâm sàng & Lưu ý</div>
+            <div class="alert-body"><ul>
+              <li>Rosacea ở người Châu Á (FST III–IV): erythema khó nhận biết hơn — sử dụng dermoscopy (lưới mạch đa giác) và đánh giá lâm sàng toàn diện.</li>
+              <li><strong>PMID:</strong> 34514614 (BAD 2021) | <strong>DOI:</strong> 10.1111/ddg.14849 (S2k 2022)</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VDBN -->
+      <div id="sd" class="disease-block">
+        <div class="disease-header" style="background:var(--red-pale)">
+          <span style="font-size:1.1rem">🧴</span>
+          <h3 style="color:var(--red-dark)">2. Viêm da bã nhờn mặt (Seborrheic Dermatitis)</h3>
+          <span class="evidence-pill" style="background:var(--blue-light);color:var(--blue)">Narrative Review 2025</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> JAAD 2022 (doi:10.1016/j.jaad.2022.11.019) | Narrative Review PubMed 2025 (PMID: 41153741)</div>
+          <table class="data-table th-red">
+            <thead><tr><th></th><th>Dấu hiệu</th><th>Phân bố</th><th>Cơ chế</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Đặc trưng</strong></td>
+                <td>Mảy đỏ + vảy nhờn nhớt, bám chặt</td>
+                <td>Nếp mũi-má, chân tóc, tai, lưng trên</td>
+                <td><em>Malassezia</em> + rối loạn miễn dịch bẩm thiên</td>
+              </tr>
+              <tr>
+                <td><strong>Dermoscopy</strong></td>
+                <td>Mạch dạng chấm phân bố rộng khắp</td>
+                <td>Vùng tiết bã nhiều</td>
+                <td>Hữu ích phân biệt với rosacea</td>
+              </tr>
+              <tr>
+                <td><strong>Lưu ý đặc biệt</strong></td>
+                <td>Hay đi kèm Rosacea, Acne</td>
+                <td>Có thể lộ ra khi điều trị 1 bệnh</td>
+                <td>Điều trị: kháng nấm tại chỗ (ketoconazole 2%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AD -->
+      <div id="ad" class="disease-block">
+        <div class="disease-header" style="background:var(--red-pale)">
+          <span style="font-size:1.1rem">🌿</span>
+          <h3 style="color:var(--red-dark)">3. Viêm da cơ địa — Phân vùng mặt (Atopic Dermatitis)</h3>
+          <span class="evidence-pill" style="background:var(--green-light);color:var(--green)">GRADE I — Guideline 2023</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> AAAAI/ACAAI AD Guideline 2023 (Ann Allergy Asthma Immunol 2023)</div>
+          <ul class="bullet-list">
+            <li>Erythema mạn tính, khô, ngứa dữ dội ở vùng má (đặc biệt trẻ em); kèm phối hợp với atopy (hen, viêm mũi dị ứng).</li>
+            <li>Chỉ số đánh giá độ nặng: EASI, SCORAD, IGA — đều tính erythema là thành phần chính.</li>
+            <li>Điều trị bậc thang: đường ngoài da (TCS, TCI) → dupilumab (IL-4/13) / tralokinumab (IL-13) theo Guideline 2023.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ GROUP II ═══ -->
+  <div class="section-card" style="animation-delay:0.15s">
+    <div class="section-header" style="background:var(--purple-light)">
+      <div class="section-icon" style="background:var(--purple);color:white">🟣</div>
+      <h2 class="section-title" style="color:var(--purple)">Nhóm II — Bệnh Tự Miễn & Mô Liên Kết<small>Autoimmune / Connective Tissue Disease</small></h2>
+    </div>
+    <div class="section-body">
+
+      <!-- LUPUS -->
+      <div id="lupus" class="disease-block">
+        <div class="disease-header" style="background:#F4ECF7">
+          <span style="font-size:1.1rem">🦋</span>
+          <h3 style="color:var(--purple)">4. Lupus ban đỏ — ACLE & SCLE (Malar Rash)</h3>
+          <span class="evidence-pill" style="background:var(--purple-light);color:var(--purple)">Review J Clin Med 2024</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> J Clin Med 2024 (doi:10.3390/jcm13082419) — Review toàn diện biểu hiện da liễu của Lupus</div>
+          <table class="data-table th-purple">
+            <thead><tr><th>Tính chất</th><th>Mô tả</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Phân bố</strong></td><td>Ban đỏ bướm (butterfly rash): 2 bên má + sống mũi; <strong>TRÁNH nếp mũi-má</strong></td></tr>
+              <tr><td><strong>Đặc điểm</strong></td><td>Phù nhu, nhạy cảm ánh sáng; không có papule/pustule; bùng mạnh trong đợt SLE</td></tr>
+              <tr><td><strong>Phân biệt Rosacea</strong></td><td>Rosacea: CÓ papule/pustule; Lupus: ANA(+), tránh nếp mũi-má</td></tr>
+              <tr><td><strong>Cận lâm sàng</strong></td><td>ANA, anti-dsDNA, anti-Ro/SSA, anti-La/SSB; CBC, thận, nước tiểu; Sinh thiết (interface dermatitis + mucin)</td></tr>
+              <tr><td><strong>Điều trị</strong></td><td>Chống nắng SPF50+, hydroxychloroquine; hội chẩn BS Nội khoa/Cơ xương khớp</td></tr>
+            </tbody>
+          </table>
+          <div class="alert alert-red">
+            <div class="alert-header">⚠️ Cảnh báo lâm sàng — Quan trọng</div>
+            <div class="alert-body"><ul>
+              <li>Bệnh nhân đỏ mặt khó trị, không đáp ứng rosacea thông thường, kèm nhạy cảm ánh sáng → <strong>bắt buộc xét nghiệm ANA và sinh thiết da</strong> trước khi tiếp tục điều trị.</li>
+              <li>Trường hợp đặc biệt: Facial erythromelalgia có thể bị nhầm với rosacea nhưng sinh thiết cho thấy vacuolar interface + mucin.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DM -->
+      <div id="dm" class="disease-block">
+        <div class="disease-header" style="background:#F4ECF7">
+          <span style="font-size:1.1rem">👁</span>
+          <h3 style="color:var(--purple)">5. Dermatomyositis — Heliotrope Rash</h3>
+          <span class="evidence-pill" style="background:var(--red-light);color:var(--red-dark)">Cảnh giác ác tính</span>
+        </div>
+        <div class="disease-body">
+          <ul class="bullet-list">
+            <li><strong>Ban đỏ tím quanh mắt (heliotrope rash) + phù mi mắt:</strong> dấu hiệu điểm hình thái quan trọng nhất.</li>
+            <li>Gottron's papules ở khớp ngón tay; yếu cơ gốc chi (proximal). Xét nghiệm: CK, aldolase, ANA/anti-Jo-1; MRI cơ.</li>
+            <li><strong class="tag tag-red">Nguy cơ ác tính cao</strong> — tầm soát ung thư ngay khi chẩn đoán (CT ngực-bụng-chậu, nội soi...).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GROUP III ═══ -->
+  <div class="section-card" style="animation-delay:0.2s">
+    <div class="section-header" style="background:var(--orange-light)">
+      <div class="section-icon" style="background:var(--orange);color:white">🟠</div>
+      <h2 class="section-title" style="color:var(--orange)">Nhóm III — Nguyên Nhân Do Thuốc & Ngoại Sinh<small>Drug-Induced / Exogenous Causes</small></h2>
+    </div>
+    <div class="section-body">
+
+      <!-- STEROID ROSACEA -->
+      <div id="steroid" class="disease-block">
+        <div class="disease-header" style="background:var(--orange-pale)">
+          <span style="font-size:1.1rem">💊</span>
+          <h3 style="color:var(--orange)">6. Viêm da do Corticosteroid tại chỗ (Steroid Rosacea / TOP SIDE RED)</h3>
+          <span class="evidence-pill" style="background:var(--orange-light);color:var(--orange)">SR Cureus 2021–2026</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> Cureus 2021 (doi:10.7759/cureus.14443) | SR cập nhật Cureus 2026 (doi:10.7759/cureus.107365)</div>
+          <table class="data-table th-orange">
+            <thead><tr><th>Đặc điểm lâm sàng</th><th>Phân biệt & Xử trí</th></tr></thead>
+            <tbody>
+              <tr><td>Đỏ da đau, bừng; vùng quanh miệng, má, có mủ</td><td>Hỏi sử dụng kem không rõ nguồn gốc (kem trộn)</td></tr>
+              <tr><td>Xuất hiện sau ngừng thuốc <strong>(rebound)</strong></td><td>Ngừng CS dần dần; <strong>KHÔNG ngừng đột ngột</strong></td></tr>
+              <tr><td>Papule/pustule nhỏ, đỏ nền lan tỏa</td><td>Biệt với rosacea bằng tiền sử dùng thuốc</td></tr>
+              <tr><td><strong>Điều trị:</strong> Doxycycline + Metronidazole tại chỗ</td><td>Tacrolimus/Pimecrolimus thay thế CS sau khi ổn định</td></tr>
+            </tbody>
+          </table>
+          <div class="alert alert-orange">
+            <div class="alert-header">🇻🇳 Thực tế lâm sàng — Việt Nam</div>
+            <div class="alert-body"><ul>
+              <li>Rất phổ biến tại Việt Nam do lạm dụng kem trộn, kem làm trắng không rõ nguồn gốc có chứa corticosteroid, hydroquinone, mercury.</li>
+              <li>Luôn hỏi kỹ tiền sử: <strong>"Hiện có đang dùng kem gì không?"</strong> — Đây là câu hỏi bắt buộc trong khám da liễu mặt.</li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div id="contact" class="disease-block">
+        <div class="disease-header" style="background:var(--orange-pale)">
+          <span style="font-size:1.1rem">🧪</span>
+          <h3 style="color:var(--orange)">7. Viêm da tiếp xúc (Allergic / Irritant Contact Dermatitis)</h3>
+        </div>
+        <div class="disease-body">
+          <ul class="bullet-list">
+            <li><strong>Dị ứng (ACD):</strong> Do mẫn cảm với dị nguyên (hương liệu, nickel, formaldehyde trong mỹ phẩm). Patch test là tiêu chuẩn vàng.</li>
+            <li><strong>Kích thích (ICD):</strong> Không cần mẫn cảm trước; do lạm dụng rửa mặt, acid mạnh, retinoid. Ranh giới rõ theo vùng tiếp xúc.</li>
+            <li>Phân biệt: vùng phân bố chính xác theo tiếp xúc; thu lui khi tránh tiếp xúc.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHOTO -->
+      <div id="photo" class="disease-block">
+        <div class="disease-header" style="background:var(--orange-pale)">
+          <span style="font-size:1.1rem">☀️</span>
+          <h3 style="color:var(--orange)">8. Nhạy cảm ánh nắng (Photodermatoses)</h3>
+        </div>
+        <div class="disease-body">
+          <ul class="bullet-list">
+            <li><strong>PMLE (Polymorphous Light Eruption):</strong> ban đỏ + sẩn sau phơi nắng; vùng mặt, cổ, lưng bàn tay.</li>
+            <li>Quang độc / Quang dị ứng (photoallergic / phototoxic): xác định bằng quang patch test và lịch sử tiếp xúc.</li>
+            <li>Phân biệt: phân bố RÕ vùng phơi nắng; <strong>TRÁNH</strong> vùng được che (mi mắt, dưới cung hàm, sau tai).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GROUP IV ═══ -->
+  <div class="section-card" style="animation-delay:0.25s">
+    <div class="section-header" style="background:var(--green-light)">
+      <div class="section-icon" style="background:var(--green);color:white">🟢</div>
+      <h2 class="section-title" style="color:var(--green)">Nhóm IV — Nguyên Nhân Hệ Thống<small>Systemic Causes — Flushing</small></h2>
+    </div>
+    <div class="section-body">
+
+      <div id="carcinoid" class="disease-block">
+        <div class="disease-header" style="background:var(--green-pale)">
+          <span style="font-size:1.1rem">🔬</span>
+          <h3 style="color:var(--green)">9. Hội chứng Carcinoid & Mastocytosis</h3>
+          <span class="evidence-pill" style="background:var(--green-light);color:var(--green)">Guideline 2021</span>
+        </div>
+        <div class="disease-body">
+          <div class="source-line"><strong>Nguồn:</strong> China Rosacea Guideline 2021 (Int J Dermatol Venereol) | Dermatology Advisor — Cutaneous Flushing Review</div>
+          <table class="data-table th-green">
+            <thead><tr><th>Tình trạng</th><th>Dấu hiệu phân biệt & Cận lâm sàng</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Carcinoid syndrome</strong></td><td>Flushing toàn thân (mặt + cổ + ngực); tiêu chảy; khó thở; <code>5-HIAA niệu 24h tăng</code>; serotonin; CT bán bụng</td></tr>
+              <tr><td><strong>Mastocytosis hệ thống</strong></td><td>Flushing sau gõ, thuốc; ngứa; urticaria; <code>tryptase huyết thanh tăng</code>; sinh thiết tủy xương</td></tr>
+              <tr><td><strong>Mãn kinh / Peri-menopause</strong></td><td>Bốc hỏa + đỏ mặt + cổ; không có trigger rõ; <code>FSH tăng, estradiol giảm</code>; BN nữ 45–55 tuổi</td></tr>
+              <tr><td><strong>Pheochromocytoma</strong></td><td>Tăng HA kèm flushing; <code>VMA/catecholamine niệu 24h</code>; MRI tuyến thượng thận</td></tr>
+              <tr><td><strong>Ung thư tuyến giáp thể tủy</strong></td><td>Flushing mặt + tiêu chảy; <code>calcitonin tăng</code>; siêu âm tuyến giáp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="drugs-sys" class="disease-block">
+        <div class="disease-header" style="background:var(--green-pale)">
+          <span style="font-size:1.1rem">💉</span>
+          <h3 style="color:var(--green)">10. Thuốc toàn thân gây đỏ mặt / Flushing</h3>
+        </div>
+        <div class="disease-body">
+          <table class="data-table th-green">
+            <thead><tr><th>Thuốc</th><th>Cơ chế</th><th>Đặc điểm đỏ mặt</th><th>Xử trí</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Niacin (Vit B3)</strong></td><td>Prostaglandin D2</td><td>15–30 phút sau uống; da thường</td><td>Aspirin 30' trước liều</td></tr>
+              <tr><td><strong>CCB (nifedipine)</strong></td><td>Giãn mạch trực tiếp</td><td>Đỏ mặt + phù chân</td><td>Đổi sang CCB khác</td></tr>
+              <tr><td><strong>Vancomycin IV</strong></td><td>Phóng thích histamine</td><td>"Red man syndrome"</td><td>Truyền chậm; antiH1 trước</td></tr>
+              <tr><td><strong>Metronidazole + rượu</strong></td><td>Phản ứng disulfiram</td><td>Đỏ mặt + buồn nôn + HA giảm</td><td>Cấm rượu khi dùng thuốc</td></tr>
+              <tr style="background:var(--orange-pale)"><td><strong>Sorafenib / EGFR-I</strong></td><td>Độc tính da trực tiếp</td><td>63% BN; biểu hiện trong 2 tuần</td><td>Chăm sóc hỗ trợ da liễu</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GROUP V ═══ -->
+  <div class="section-card" style="animation-delay:0.3s">
+    <div class="section-header" style="background:var(--teal-light)">
+      <div class="section-icon" style="background:var(--teal);color:white">🦠</div>
+      <h2 class="section-title" style="color:var(--teal)">Nhóm V — Nhiễm Trùng<small>Infectious Causes of Facial Erythema</small></h2>
+    </div>
+    <div class="section-body">
+      <div id="infection" class="disease-block">
+        <div class="disease-header" style="background:var(--teal-light)">
+          <span style="font-size:1.1rem">🔴</span>
+          <h3 style="color:var(--teal)">11. Nhiễm trùng da mặt</h3>
+          <span class="evidence-pill" style="background:var(--teal-light);color:var(--teal)">Dermatologic Clinics 2023</span>
+        </div>
+        <div class="disease-body">
+          <table class="data-table th-green">
+            <thead><tr><th>Bệnh</th><th>Đặc điểm đỏ da</th><th>Triệu chứng kèm theo</th><th>Xét nghiệm</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Erysipelas / Cellulitis</strong></td><td>Đỏ, ấm, bờ rõ, lan nhanh</td><td>Sốt, ớt lạnh, bạch cầu tăng</td><td>Nuôi cấy, CRP</td></tr>
+              <tr><td><strong>Herpes Zoster (V1)</strong></td><td>Đỏ theo dermatome mặt</td><td>Đau rần, mụn nước thành cụm</td><td>Tzanck smear, PCR VZV</td></tr>
+              <tr><td><strong>Herpes Simplex</strong></td><td>Đỏ + mụn nước quanh môi</td><td>Bùng thoáng qua, tái phát</td><td>PCR HSV, khám mắt</td></tr>
+              <tr><td><strong>Impetigo bullosa</strong></td><td>Đỏ + bỏng nước nông</td><td>Đóng vảy mật ong; hay gặp trẻ em</td><td>Nuôi cấy Staph/Strep</td></tr>
+              <tr><td><strong>Demodicidosis</strong></td><td>Đỏ lan tỏa giống rosacea</td><td>Mất dần, chậm hấp thu điều trị</td><td>Sinh thiết + Demodex count &gt;5/cm²</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GROUP VI ═══ -->
+  <div class="section-card" style="animation-delay:0.35s">
+    <div class="section-header" style="background:var(--grey-light)">
+      <div class="section-icon" style="background:var(--grey-med);color:white">⚫</div>
+      <h2 class="section-title" style="color:var(--grey-med)">Nhóm VI — Bệnh Khác & Hiếm Gặp<small>Other & Rare Causes</small></h2>
+    </div>
+    <div class="section-body">
+
+      <div id="perioral" class="disease-block">
+        <div class="disease-header" style="background:var(--grey-light)">
+          <span style="font-size:1.1rem">👄</span>
+          <h3>12. Viêm da quanh miệng (Perioral Dermatitis)</h3>
+        </div>
+        <div class="disease-body">
+          <ul class="bullet-list">
+            <li>Papulopustule nhỏ quanh miệng, mũi, mắt; CÓ <strong>"zone trắng" sát viền môi</strong> — dấu hiệu đặc trưng.</li>
+            <li>Yếu tố nguy cơ: CS tại chỗ, inhaler có steroid, kem nền có paraffin/silicon, fluor trong kem đánh răng.</li>
+            <li>Điều trị: Ngừng CS → Doxycycline/tetracycline uống + metronidazole tại chỗ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disease-block">
+        <div class="disease-header" style="background:var(--grey-light)">
+          <span style="font-size:1.1rem">🔷</span>
+          <h3>13. Vảy nến mặt (Facial Psoriasis)</h3>
+        </div>
+        <div class="disease-body">
+          <ul class="bullet-list">
+            <li>Mảng đỏ có vảy bạc dày ở trán, chân tóc, mày, tai; đi kèm vảy nến thân mình.</li>
+            <li>Mảng mặt: vảy mịn hơn; giống VDBN nhưng KHÔNG bong mai thuốc kháng nấm.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="rare" class="disease-block">
+        <div class="disease-header" style="background:var(--grey-light)">
+          <span style="font-size:1.1rem">🔍</span>
+          <h3>14. Bệnh hiếm gặp cần nhớ</h3>
+        </div>
+        <div class="disease-body">
+          <table class="data-table th-grey">
+            <thead><tr><th>Bệnh</th><th>Dấu hiệu cảnh báo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Erythromelalgia mặt</strong></td><td>Bỏng, phù, đỏ mặt; nặng lên khi phơi nắng; kháng trị rosacea → sinh thiết (vacuolar interface + mucin)</td></tr>
+              <tr><td><strong>Sarcoidosis mặt</strong></td><td>Lupus pernio (ban tím-đỏ ở mũi, má); u hạt không hoại tử trên sinh thiết</td></tr>
+              <tr><td><strong>Polycythemia vera</strong></td><td>Đỏ mặt kéo dài + ngứa sau tắm nước nóng; CBC: HGB cao, Hct tăng</td></tr>
+              <tr><td><strong>Amyloidosis</strong></td><td>Đỏ mặt + xuất huyết quanh mắt sau ho/cúi; sinh thiết + Congo red (+)</td></tr>
+              <tr><td><strong>Mastocytosis hệ thống</strong></td><td>Urticaria sắc tố + đỏ mặt + flushing; tryptase huyết thanh &gt;20 ng/mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ALGORITHM ═══ -->
+  <div id="algorithm" class="section-card" style="animation-delay:0.4s">
+    <div class="section-header" style="background:#FEF9E7">
+      <div class="section-icon" style="background:#F39C12;color:white">🧭</div>
+      <h2 class="section-title">Sơ Đồ Tiếp Cận Chẩn Đoán Nhanh<small>Diagnostic Algorithm — Facial Erythema</small></h2>
+    </div>
+    <div class="section-body">
+
+      <div class="algo-step">BƯỚC 1 — PHÂN LOẠI TÍNH CHẤT ĐỎ DA</div>
+      <div class="algo-step-body">
+        <strong>Thoáng qua (Flushing episodic):</strong> &lt;30 phút, có trigger rõ &nbsp;vs.&nbsp; <strong>Dai dẳng (Persistent erythema):</strong> thường xuyên, liên tục
+      </div>
+
+      <div class="algo-wrap">
+        <div class="algo-branch">
+          <div class="algo-branch-head" style="background:var(--orange)">⚡ Flushing thoáng qua</div>
+          <div class="algo-branch-body">
+            <div class="algo-item"><span class="arrow">▸</span><span>Có trigger rõ (nhiệt, rượu, stress) → <strong>Rosacea ETR</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Toàn thân (ngực, cổ) → <strong>Carcinoid, Mastocytosis</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Phụ nữ 45–55T + bốc hỏa → <strong>Mãn kinh</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Sau uống thuốc → <strong>Drug-induced</strong></span></div>
+          </div>
+        </div>
+        <div class="algo-branch">
+          <div class="algo-branch-head" style="background:var(--blue)">🔁 Erythema dai dẳng</div>
+          <div class="algo-branch-body">
+            <div class="algo-item"><span class="arrow">▸</span><span>Trung tâm mặt + giãn mạch → <strong>Rosacea</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Nếp mũi-má + vảy nhờn → <strong>Seborrheic Dermatitis</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Tránh nếp mũi-má + ANA(+) → <strong>Lupus ACLE</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Tiền sử kem trộn / CS → <strong>Steroid Rosacea</strong></span></div>
+            <div class="algo-item"><span class="arrow">▸</span><span>Tiếp xúc hóa chất → <strong>Contact Dermatitis</strong></span></div>
+            <div class="algo-item" style="color:var(--red);font-weight:700"><span class="arrow" style="color:var(--red)">▸</span><span>Sốt + bờ rõ → <strong>Erysipelas → Nhập viện</strong></span></div>
+            <div class="algo-item" style="color:var(--red);font-weight:700"><span class="arrow" style="color:var(--red)">▸</span><span>Kháng trị tất cả → <strong>SINH THIẾT DA</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="algo-step">BƯỚC 2 — 5 CÂU HỎI KHÁM KHÓA TRƯỚC KHI CHẨN ĐOÁN</div>
+      <div class="q-grid">
+        <div class="q-item"><div class="q-num">1</div><div><strong>Phân bố:</strong> Trung tâm mặt (rosacea) | Nếp mũi-má (SD) | Vùng phơi nắng (photodermatosis) | Quanh miệng (perioral dermatitis)</div></div>
+        <div class="q-item"><div class="q-num">2</div><div><strong>Tiền sử thuốc:</strong> Kem tại chỗ (CS, thuốc trộn), thuốc uống (niacin, CCB, metronidazole)</div></div>
+        <div class="q-item"><div class="q-num">3</div><div><strong>Trigger:</strong> Nhiệt, rượu, stress (rosacea) | Phơi nắng (lupus, photodermatosis) | Thức phẩm (carcinoid)</div></div>
+        <div class="q-item"><div class="q-num">4</div><div><strong>Triệu chứng kèm theo:</strong> Sốt (nhiễm trùng) | Tiêu chảy (carcinoid) | Đau cơ (lupus, DM) | Bốc hỏa đêm (mãn kinh)</div></div>
+        <div class="q-item"><div class="q-num">5</div><div><strong>Điều trị đã thử:</strong> Kháng sinh (rosacea/nhiễm khuẩn) | Kháng nấm (SD) | Bôi kem (SD/AD/tiếp xúc)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RED FLAGS ═══ -->
+  <div id="redflags" class="section-card" style="animation-delay:0.45s">
+    <div class="section-header" style="background:var(--red-light)">
+      <div class="section-icon" style="background:var(--red);color:white">🚨</div>
+      <h2 class="section-title" style="color:var(--red-dark)">Dấu Hiệu Cảnh Báo — Red Flags<small>Cần chuyển tuyến hoặc đánh giá khẩn ngay</small></h2>
+    </div>
+    <div class="section-body">
+      <div class="flag-grid">
+        <div class="flag-item"><span class="flag-icon">🩸</span><span>Flushing kéo dài lan xuống ngực/cổ, không có trigger rõ → Xét nghiệm <strong>5-HIAA, tryptase</strong> loại trừ Carcinoid/Mastocytosis</span></div>
+        <div class="flag-item"><span class="flag-icon">💪</span><span>Đỏ mặt + yếu cơ proximal + ban tím quanh mắt → <strong>Dermatomyositis</strong> → Tầm soát ung thư NGAY</span></div>
+        <div class="flag-item"><span class="flag-icon">🔬</span><span>ANA dương tính bất kỳ + bệnh da mặt → Hội chẩn <strong>Nội khoa / Cơ xương khớp</strong></span></div>
+        <div class="flag-item"><span class="flag-icon">🌡️</span><span>Sốt cao + đỏ mặt lan nhanh + bờ rõ + ớt lạnh → <strong>Erysipelas/Cellulitis</strong> → Nhập viện điều trị kháng sinh</span></div>
+        <div class="flag-item"><span class="flag-icon">🔍</span><span>Kháng trị tất cả các điều trị → <strong>Sinh thiết da + xét nghiệm hệ thống toàn diện</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REFERENCES ═══ -->
+  <div id="references" class="section-card" style="animation-delay:0.5s">
+    <div class="section-header" style="background:var(--blue-pale)">
+      <div class="section-icon" style="background:var(--blue);color:white">📚</div>
+      <h2 class="section-title">Tài Liệu Tham Khảo Chính<small>Evidence-Based Sources · 2021–2026</small></h2>
+    </div>
+    <div class="section-body">
+      <table class="ref-table">
+        <thead><tr><th>#</th><th>Tài liệu</th><th>Loại</th><th>Năm</th><th>Mức bằng chứng</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Hampton PJ et al. BAD Rosacea Guidelines. <em>Br J Dermatol</em> 185:725</td><td>Guideline quốc gia</td><td>2021</td><td class="grade-i">GRADE I — Cao nhất</td></tr>
+          <tr><td>2</td><td>Clanner-Engelshofen B et al. S2k Rosacea Guideline. <em>JDDG</em> doi:10.1111/ddg.14849</td><td>Guideline S2k</td><td>2022</td><td class="grade-i">GRADE I</td></tr>
+          <tr><td>3</td><td>China Rosacea Expert Group. Rosacea Guidelines. <em>Int J Dermatol Venereol</em></td><td>Guideline</td><td>2021</td><td class="grade-i">GRADE I</td></tr>
+          <tr><td>4</td><td>Hua NJ et al. SR Efficacy Rosacea Erythema (n=7.411 BN). <em>J Cutan Med Surg</em></td><td>Systematic Review</td><td>2024</td><td class="grade-ii">GRADE II</td></tr>
+          <tr><td>5</td><td>AAAAI/ACAAI Joint Task Force. AD Guideline 2023. <em>Ann Allergy Asthma Immunol</em></td><td>Guideline</td><td>2023</td><td class="grade-i">GRADE I</td></tr>
+          <tr><td>6</td><td>JAAD — Seborrheic Dermatitis Unmet Needs. doi:10.1016/j.jaad.2022.11.019</td><td>Review JAAD</td><td>2022</td><td class="grade-iii">GRADE III</td></tr>
+          <tr><td>7</td><td>Seborrheic Dermatitis Revisited: Pathophysiology. PubMed PMID:41153741</td><td>Narrative Review</td><td>2025</td><td class="grade-iii">GRADE III</td></tr>
+          <tr><td>8</td><td>CLE Spectrum Review. <em>J Clin Med</em> doi:10.3390/jcm13082419</td><td>Review</td><td>2024</td><td class="grade-iii">GRADE III</td></tr>
+          <tr><td>9</td><td>Diehl KL, Cohen PR. Steroid-induced Rosacea. <em>Cureus</em> doi:10.7759/cureus.14443</td><td>Case Report + Review</td><td>2021</td><td class="grade-iii">GRADE III–IV</td></tr>
+          <tr><td>10</td><td>SR on Topical CS Withdrawal. <em>Cureus</em> doi:10.7759/cureus.107365</td><td>Systematic Review</td><td>2026</td><td class="grade-ii">GRADE II</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:20px;padding:14px;background:var(--grey-light);border-radius:8px;font-size:0.78rem;color:var(--grey-med);line-height:1.7">
+        <strong style="color:var(--grey-dark)">Lưu ý sử dụng tài liệu:</strong> Tài liệu này chỉ dành cho bác sĩ chuyên khoa Da liễu. Không thay thế khám lâm sàng trực tiếp. Thông tin tổng hợp từ y văn peer-reviewed 2021–2026 (BAD, EADV, AAAAI, S2k). Luôn đối chiếu với bệnh cảnh lâm sàng cụ thể và hướng dẫn thực hành địa phương.
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /content-body -->
+</main>
+</div><!-- /page-wrap -->
+</body>
+</html>
